@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema Executivo - BM Prime</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- MENU LATERAL -->
+        <aside class="sidebar">
+            <div class="logo">
+                <h2>B<span>M</span></h2>
+                <p>P R I M E</p>
+                <span>— IMÓVEIS —</span>
+            </div>
+
+            <nav class="menu" id="main-menu">
+                <a href="#" class="active" data-target="view-dashboard"><i class="ph ph-squares-four"></i> Dashboard</a>
+                <a href="#" data-target="view-vendas"><i class="ph ph-receipt"></i> Vendas</a>
+                <a href="#" data-target="view-clientes"><i class="ph ph-users"></i> Clientes</a>
+                <a href="#" data-target="view-equipe"><i class="ph ph-users-three"></i> Equipe</a>
+                <!-- Demais itens ocultos para focar nestas features por enquanto -->
+            </nav>
+
+            <div class="sidebar-footer">
+                <p>BM PRIME</p>
+                <span>Versão 2.6.0</span>
+            </div>
+        </aside>
+
+        <!-- CONTEÚDO PRINCIPAL -->
+        <main class="main-content">
+            <!-- CABEÇALHO PADRÃO -->
+            <header class="topbar">
+                <div class="page-title">
+                    <i class="ph ph-squares-four" id="header-icon"></i>
+                    <div>
+                        <h1 id="header-title">Dashboard Executivo</h1>
+                        <p id="header-subtitle">Visão geral de performance</p>
+                    </div>
+                </div>
+                
+                <div class="topbar-actions">
+                    <div class="user-profile">
+                        <div class="avatar"><i class="ph ph-user"></i></div>
+                        <div class="user-info">
+                            <span class="name">Administrador</span>
+                            <span class="role">BM Móveis</span>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- TELA 1: DASHBOARD (Mantida da Rodada 1) -->
+            <div id="view-dashboard" class="view-section active">
+                <section class="kpi-grid">
+                    <div class="kpi-card">
+                        <div class="kpi-header"><span>VGV</span><i class="ph ph-currency-dollar"></i></div>
+                        <h2>R$ 3.300.000,00</h2>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-header"><span>Unidades Vendidas</span><i class="ph ph-buildings"></i></div>
+                        <h2>12</h2>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-header"><span>Ticket Médio</span><i class="ph ph-currency-dollar"></i></div>
+                        <h2>R$ 275.000,00</h2>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-header"><span>Propostas</span><i class="ph ph-file-text"></i></div>
+                        <h2>28</h2>
+                    </div>
+                </section>
+                <section class="charts-grid mt-4">
+                    <div class="chart-card">
+                        <div class="chart-header"><h3>Evolução do VGV</h3></div>
+                        <div class="chart-container"><canvas id="barChart"></canvas></div>
+                    </div>
+                    <div class="chart-card">
+                        <div class="chart-header"><h3>VGV por Status</h3></div>
+                        <div class="chart-container donut-container"><canvas id="donutChart"></canvas></div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- TELA 2: VENDAS -->
+            <div id="view-vendas" class="view-section">
+                <div class="data-card full-height">
+                    <div class="card-header">
+                        <h3>Lista de Vendas Recentes</h3>
+                    </div>
+                    <table class="data-table interactive-table" id="table-vendas">
+                        <thead>
+                            <tr>
+                                <th>Projeto</th>
+                                <th>Tipologia</th>
+                                <th>Metragem</th>
+                                <th>Valor (R$)</th>
+                                <th>Corretor</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody><!-- Preenchido via JS --></tbody>
+                    </table>
+                    <div class="action-footer">
+                        <button class="btn-primary" onclick="openModal('modal-add-venda')"><i class="ph ph-plus"></i> Adicionar Nova Venda</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TELA 3: CLIENTES -->
+            <div id="view-clientes" class="view-section">
+                <div class="data-card full-height">
+                    <div class="card-header">
+                        <h3>Carteira de Clientes</h3>
+                    </div>
+                    <table class="data-table" id="table-clientes">
+                        <thead>
+                            <tr>
+                                <th>Nome do Cliente</th>
+                                <th>CPF</th>
+                                <th>CEP</th>
+                            </tr>
+                        </thead>
+                        <tbody><!-- Preenchido via JS --></tbody>
+                    </table>
+                    <div class="action-footer">
+                        <button class="btn-primary" onclick="openModal('modal-add-cliente')"><i class="ph ph-plus"></i> Novo Cliente</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TELA 4: EQUIPE -->
+            <div id="view-equipe" class="view-section">
+                <div class="data-card full-height">
+                    <div class="card-header">
+                        <h3>Gestão de Corretores</h3>
+                    </div>
+                    <table class="data-table" id="table-equipe">
+                        <thead>
+                            <tr>
+                                <th>Nome do Corretor</th>
+                                <th>CPF</th>
+                                <th>CRECI</th>
+                                <th>Data de Nascimento</th>
+                            </tr>
+                        </thead>
+                        <tbody><!-- Preenchido via JS --></tbody>
+                    </table>
+                    <div class="action-footer">
+                        <button class="btn-primary" onclick="openModal('modal-add-equipe')"><i class="ph ph-plus"></i> Novo Corretor</button>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <!-- ================= MODAIS (POP-UPS) ================= -->
+
+    <!-- Modal: Adicionar Cliente -->
+    <div class="modal-overlay" id="modal-add-cliente">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Cadastro de Cliente</h3>
+                <button class="btn-close" onclick="closeModal('modal-add-cliente')"><i class="ph ph-x"></i></button>
+            </div>
+            <form id="form-cliente" class="custom-form">
+                <div class="input-group">
+                    <label>Nome Completo</label>
+                    <input type="text" id="cli-nome" required placeholder="Ex: João da Silva">
+                </div>
+                <div class="input-group">
+                    <label>CPF</label>
+                    <input type="text" id="cli-cpf" required placeholder="000.000.000-00">
+                </div>
+                <div class="input-group">
+                    <label>CEP</label>
+                    <input type="text" id="cli-cep" required placeholder="00000-000">
+                </div>
+                <button type="submit" class="btn-primary w-100 mt-2">Salvar Cliente</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal: Adicionar Corretor (Equipe) -->
+    <div class="modal-overlay" id="modal-add-equipe">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Cadastro de Corretor</h3>
+                <button class="btn-close" onclick="closeModal('modal-add-equipe')"><i class="ph ph-x"></i></button>
+            </div>
+            <form id="form-equipe" class="custom-form">
+                <div class="input-group">
+                    <label>Nome Completo</label>
+                    <input type="text" id="eq-nome" required placeholder="Ex: Marcos Corretor">
+                </div>
+                <div class="input-group">
+                    <label>CPF</label>
+                    <input type="text" id="eq-cpf" required placeholder="000.000.000-00">
+                </div>
+                <div class="input-group">
+                    <label>Número do CRECI</label>
+                    <input type="text" id="eq-creci" placeholder="Ex: 12345-F">
+                </div>
+                <div class="input-group">
+                    <label>Data de Nascimento</label>
+                    <input type="date" id="eq-nascimento" required>
+                </div>
+                <button type="submit" class="btn-primary w-100 mt-2">Salvar Corretor</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal: Adicionar Venda (Passo 1: Dados) -->
+    <div class="modal-overlay" id="modal-add-venda">
+        <div class="modal-content modal-lg">
+            <div class="modal-header">
+                <h3>Lançar Nova Venda</h3>
+                <button class="btn-close" onclick="closeModal('modal-add-venda')"><i class="ph ph-x"></i></button>
+            </div>
+            <form id="form-venda" class="custom-form">
+                <div class="form-grid">
+                    <div class="input-group">
+                        <label>Projeto Imobiliário</label>
+                        <input type="text" id="ven-projeto" required placeholder="Ex: Residencial Prime">
+                    </div>
+                    <div class="input-group">
+                        <label>Localização</label>
+                        <input type="text" id="ven-local" required placeholder="Ex: Zona Sul, SP">
+                    </div>
+                    <div class="input-group">
+                        <label>Tipologia</label>
+                        <select id="ven-tipo" required>
+                            <option value="Apartamento">Apartamento</option>
+                            <option value="Casa">Casa</option>
+                            <option value="Studio">Studio</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label>Metragem</label>
+                        <input type="text" id="ven-metragem" required placeholder="Ex: 85m²">
+                    </div>
+                    <div class="input-group">
+                        <label>Valor do Produto (R$)</label>
+                        <input type="number" id="ven-valor" required placeholder="Ex: 500000">
+                    </div>
+                    <div class="input-group">
+                        <label>Valor de Entrada (R$)</label>
+                        <input type="number" id="ven-entrada" required placeholder="Ex: 100000">
+                    </div>
+                    <div class="input-group">
+                        <label>Vincular Cliente</label>
+                        <select id="ven-cliente" required></select> <!-- Preenchido via JS -->
+                    </div>
+                    <div class="input-group">
+                        <label>Corretor Responsável</label>
+                        <select id="ven-corretor" required></select> <!-- Preenchido via JS -->
+                    </div>
+                </div>
+                <button type="submit" class="btn-primary w-100 mt-4">Continuar para Status</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal: Confirmação de Status da Venda (Passo 2) -->
+    <div class="modal-overlay" id="modal-status-venda">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Confirmação de Status</h3>
+                <button class="btn-close" onclick="closeModal('modal-status-venda')"><i class="ph ph-x"></i></button>
+            </div>
+            <div class="custom-form mt-2">
+                <p style="color: var(--text-secondary); margin-bottom: 20px; font-size: 14px;">A venda já está concluída ou ainda está em negociação de proposta?</p>
+                <div class="input-group">
+                    <select id="ven-status-final">
+                        <option value="Fechado">Fechado (Vendido)</option>
+                        <option value="Em Proposta">Em Proposta</option>
+                        <option value="Em Negociação">Em Negociação</option>
+                    </select>
+                </div>
+                <button class="btn-primary w-100 mt-2" onclick="finalizarVenda()">Confirmar e Salvar Lançamento</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal: Detalhes da Venda -->
+    <div class="modal-overlay" id="modal-detalhe-venda">
+        <div class="modal-content modal-lg">
+            <div class="modal-header">
+                <h3>Detalhes da Negociação</h3>
+                <button class="btn-close" onclick="closeModal('modal-detalhe-venda')"><i class="ph ph-x"></i></button>
+            </div>
+            <div class="detalhes-grid" id="detalhes-conteudo">
+                <!-- Preenchido via JS -->
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
